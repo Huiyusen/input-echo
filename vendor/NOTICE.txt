@@ -1,0 +1,4 @@
+Ocean engine — https://github.com/stackedlol/ascii-sharks (MIT, see ascii-sharks-LICENSE.txt). Modified character rendering, colors and populations.
+Pinyin — https://github.com/zh-lx/pinyin-pro (MIT, see pinyin-LICENSE.txt).
+Handwriting recognition worker and library source — https://github.com/gugray/HanziLookupJS (GNU GPL, see LICENSE). Original recognizer by Jordan Kiang. Included as concatenated readable source, excluding the UI.
+mmah.json — Make Me a Hanzi via HanziLookupJS, Arphic Public License (LICENSE-APL).
