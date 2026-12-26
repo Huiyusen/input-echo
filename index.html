@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>输入之间｜提笔忘字 · 一次书写观察</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="edition.css">
+</head>
+<body>
+<div class="Page" id="Page">
+
+<div id="progress" aria-hidden="true"></div>
+
+<canvas id="atmos" aria-hidden="true"></canvas>
+<div class="Stage">
+<aside><b><svg class="imprint" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 4H4v30h9M25 4h9v30h-9M10 19h18M19 9v20"/><path d="M10 28 28 10" stroke-width="2.8" stroke="#9ed6ff"/></svg>输入之间</b><div><button data-page="1" ><small>00</small>水面</button><button data-page="2" ><small>01</small>现象</button><button data-page="3" ><small>02</small>选择</button><button data-page="4" ><small>03</small>候选</button><button data-page="5" ><small>04</small>手写</button><button data-page="6" aria-current=step><small>05</small>去留</button><button data-page="7" ><small>06</small>回声</button><button data-page="8"><small>07</small>落笔</button></div><i>input / echo</i></aside>
+
+  <div class="Screen Cover Active" id="s1">
+    <canvas class="FishCanvas" id="FishCanvas"></canvas>
+    <div class="Wrap ScreenBox HeroContent">
+      
+      <div class="signature"><svg class="imprint" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 4H4v30h9M25 4h9v30h-9M10 19h18M19 9v20"/><path d="M10 28 28 10" stroke-width="2.8" stroke="#9ed6ff"/></svg><span>输入之间</span><small>INPUT / ECHO</small></div><h1 class="HeroTitle"><span>提</span><span>笔</span><em>忘</em><span>字</span></h1>
+      <div class="HeroEn"><span>tí</span><span>bǐ</span><span>wàng</span><span>zì</span></div>
+      <p class="HeroSub"><span class="SubLine">当拼音输入法替我们记住所有字，</span><span class="SubLine">你还愿意亲手写下一个吗？</span></p>
+      <button class="start" id="StartBtn">开始体验</button>
+
+    </div>
+  </div>
+
+  <div class="Screen" id="s2">
+<div id="strings" hidden aria-hidden="true"><canvas id="loom"></canvas></div>
+    <div class="Wrap ScreenBox">
+      <div class="SecHead">
+        
+        <div class="chapter"><small>01</small><b>现象</b><i aria-hidden="true">xiàn xiàng</i></div><h2 class="SecTitle"><span>我们打字越来越快，</span><br><span>写字越来越慢。</span></h2>
+        <p class="SecDesc">拼音输入法越来越聪明，打两个字母，整句话就被推到了眼前。可当笔真正递到手里，很多人会停在第一个字上——不是不认识，是写不出来。</p>
+      </div>
+      <div class="SceneBody">
+        <div class="SceneText">
+          <p>小时候写生字，一笔一画抄满整页田字格。后来键盘取代了作业本，手机取代了便签纸，我们认识了更多的词，却越来越少地想起它们长什么样。</p>
+          <p>这种卡住的感觉有一个大家都很熟悉的名字：提笔忘字。</p>
+          <div class="SceneQuote">不是不识字，<br>是手和字之间，忽然隔了一层屏幕。</div>
+        </div>
+        <div class="StatGrid">
+          <div class="Stat">
+            <div class="StatNum">98.8<small>%</small></div>
+            <div class="StatLabel">受访者坦言曾遇到过提笔忘字的情况</div>
+            <div class="StatSrc">2013 年 · 2517 人参与</div>
+          </div>
+          <div class="Stat">
+            <div class="StatNum">38.9<small>%</small></div>
+            <div class="StatLabel">受访者平时经常手写汉字</div>
+            <div class="StatSrc">2013 年 · 2517 人参与</div>
+          </div>
+          <div class="Stat">
+            <div class="StatNum">61.4<small>%</small></div>
+            <div class="StatLabel">受访者表示「提笔忘字」是写字时最常遇到的问题</div>
+            <div class="StatSrc">2017 年 · 2002 人参与</div>
+          </div>
+          <div class="Stat">
+            <div class="StatNum">37.1<small>%</small></div>
+            <div class="StatLabel">受访者每天都会写字</div>
+            <div class="StatSrc">2017 年 · 2002 人参与</div>
+          </div>
+          <div class="StatSource">数据来源：中国青年报社会调查中心 2013 年、2017 年调查</div>
+        </div>
+      </div>
+      <div class="ScreenActions"><button class="Btn" id="prevScene">上一页 · 水面</button><button class="replay" id="replay">重播动画</button>
+        <button class="Btn BtnSolid" id="NextScene">下一页 · 选择</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="Screen" id="s3">
+    <div class="Wrap ScreenBox">
+      <div class="Split">
+        <div class="SplitText">
+          
+          <div class="chapter"><small>02</small><b>选择</b><i aria-hidden="true">xuǎn zé</i></div><h2 class="SecTitle"><span>你输入的，</span><br><span>是你想要的字吗？</span></h2>
+          <p class="SecDesc">有些选择看起来微不足道。但每一次交给系统决定，都可能让表达偏离原来的意思。</p>
+          <p class="SecNote">当候选框替你排列答案，你还会停下来确认吗？</p>
+        </div>
+        <div class="Card QuizCard">
+          <div class="CardTop"><span>请选择合适的字</span></div>
+          <div class="QuizPhrase" id="QuizPhrase">他认真<span class="Blank"></span>听着</div>
+          <div class="ChoiceRow" id="QuizChoices">
+            <button class="Choice" data-v="的">的</button>
+            <button class="Choice" data-v="地">地</button>
+            <button class="Choice" data-v="得">得</button>
+          </div>
+          <div class="Feedback" aria-live="polite" id="QuizFeedback">选一个你认为准确的字。</div>
+        </div>
+      </div>
+      <div class="ScreenActions">
+        <button class="Btn BtnGhost" id="PrevChoice">上一页 · 现象</button>
+        <button class="Btn BtnSolid" id="NextChoice" disabled>下一页 · 候选</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="Screen" id="s4">
+    <div class="Wrap ScreenBox">
+      <div class="Split Flip">
+        <div class="SplitText">
+          
+          <div class="chapter"><small>03</small><b>候选</b><i aria-hidden="true">hòu xuǎn</i></div><h2 class="SecTitle"><span>你还没说完，</span><br><span>它已经替你接上。</span></h2>
+          <p class="SecDesc">试着输入两个或更多汉字，<br>看看候选词如何把一句话带向某个方向。</p>
+          <p class="SecNote">推荐并不等于你的原意。<br>高频答案更容易被看见，也更容易被接受。</p>
+        </div>
+        <div class="Card TypeCard">
+          
+          <input class="Input" maxlength="24" aria-label="输入汉字" id="TypeInput" type="text" placeholder="输入两个字，试试「今天」" autocomplete="off">
+          <div id="pronounce"></div><div class="CardLabel picks">候选推荐<button hidden id="More">换一批</button><button id="Refresh">重新识别</button></div>
+          <div class="SuggestRow" aria-live="polite" id="Suggestions"><span class="Note">输入后，候选词会出现在这里。</span></div>
+          <div class="Feedback" aria-live="polite" id="TypeFeedback"></div>
+        </div>
+      </div>
+      <div class="ScreenActions">
+        <button class="Btn BtnGhost" id="PrevSuggest">上一页 · 选择</button>
+        <button class="Btn BtnSolid" id="NextSuggest" disabled>下一页 · 手写</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="Screen" id="s5">
+    <div class="Wrap ScreenBox">
+      <div class="SecHead Center">
+        
+        <div class="chapter"><small>04</small><b>手写</b><i aria-hidden="true">shǒu xiě</i></div><h2 class="SecTitle"><span>你还记得，</span><br><span>它应该怎么写吗？</span></h2>
+        <p class="SecDesc">每格写一个字，不限时。写完后点击「检测手写」，对照识别结果。</p>
+      </div>
+      <div class="Card WriteCard">
+        <div class="PadCol">
+          <div class="PadTop"><button class="TextBtn" id="Undo">撤销一笔</button><button class="TextBtn" id="ClearPad">全部清空</button></div>
+<div class="PadWrap"><canvas id="Pad" aria-label="左右两格手写区"></canvas></div>
+<div class="singleClear"><button id="clear0">清空左格</button><button id="clear1">清空右格</button></div>
+</div>
+<div class="WriteInfo">
+<div class="WordLine"><span class="Pinyin" id="Pinyin"></span><strong id="Answer" hidden></strong></div>
+<div aria-live="polite" id="inkResult"></div><div class="EchoLine" id="WriteEcho" aria-live="polite"></div>
+<div class="WriteActions"><button id="Check" disabled>检测手写</button><button id="Reveal">查看答案</button><button id="NewWord">换一个词</button></div>
+</div></div>
+<div class="ScreenActions">
+        <button class="Btn BtnGhost" id="PrevWrite">上一页 · 候选</button>
+        <button class="Btn BtnSolid" id="NextWrite" disabled>下一页 · 去留</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="Screen" id="s6">
+    <div class="mist" aria-hidden="true"></div>
+
+<div class="Wrap ScreenBox">
+      <div class="SecHead">
+        
+        <div class="chapter"><small>05</small><b>词语的去留</b><i aria-hidden="true">qù liú</i></div><h2 class="SecTitle"><span>有些话被删掉，</span><br><span>有些话终于浮出来。</span></h2>
+        <p class="SecDesc">点一个词，汉字会退成拼音。再点拼音，把它写回来。</p>
+      </div>
+      <div class="WordSea" id="WordSea">
+        <button class="Word W1" data-word="想念" data-py="xiǎng niàn" data-state="word">想念</button>
+        <button class="Word W2 Gone" data-word="沉默" data-py="chén mò" data-state="gone">chén mò</button>
+        <button class="Word W3" data-word="不安" data-py="bù ān" data-state="word">不安</button>
+        <button class="Word W4" data-word="温柔" data-py="wēn róu" data-state="word">温柔</button>
+        <button class="Word W5" data-word="愤怒" data-py="fèn nù" data-state="word">愤怒</button>
+        <button class="Word W6" data-word="遗憾" data-py="yí hàn" data-state="word">遗憾</button>
+        <button class="Word W7" data-word="自由" data-py="zì yóu" data-state="word">自由</button>
+        <button class="Word W8" data-word="算了" data-py="suàn le" data-state="word">算了</button>
+      </div>
+      <div class="WordActions">
+        <button class="Btn BtnSolid" id="DeleteWord">删去一个词</button>
+        <button class="Btn BtnGhost" id="SaveWord">救回一个词</button>
+        <span class="WordTip" aria-live="polite" id="WordEcho">词语的去留，也是一种选择。</span>
+      </div>
+      <div class="ScreenActions">
+        <button class="Btn BtnGhost" id="PrevWords">上一页　·　手写</button>
+        <button class="Btn BtnSolid" id="NextWords" disabled>下一页　·　回声</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="Screen" id="s7">
+    <div class="Wrap ScreenBox">
+      <div class="SecHead Center">
+        
+        <div class="chapter"><small>06</small><b>回声</b><i aria-hidden="true">huí shēng</i></div><h2 class="SecTitle"><span>当候选框消失，</span><br><span>你还愿意亲手写吗？</span></h2>
+        <p class="SecDesc">输入法替我们节省时间，也在悄悄改变我们与文字相处的方式。</p>
+      </div>
+      <div class="Card SummaryCard">
+        <div class="CardTop"><span>本次实验留下的回声</span></div>
+        <div class="SummaryList" id="Summary"><div class="Note">你的选择会留在回声账本里。</div></div>
+      </div>
+      <div class="Closing">表达不是候选项。<br>它属于正在思考的你。</div>
+      <div class="ScreenActions"><button class="Btn" id="backWords">上一页 · 去留</button>
+        <button class="Btn BtnGhost" id="Restart">再写一次</button>
+        <button class="Btn BtnSolid" id="toEnd">下一页 · 落笔</button>
+      </div>
+      
+    </div>
+  </div>
+
+<div class="Screen" id="s8">
+ <div class="Wrap ScreenBox">
+ <div class="SecHead"><div class="chapter"><small>07</small><b>落笔</b><i aria-hidden="true">luò bǐ</i></div><h2 class="SecTitle"><span>我们越来越快，</span><br><span>却离笔尖越来越远。</span></h2>
+ <p class="SecDesc">敲下几个字母，屏幕就替我们补全了整句话。<br>换一张白纸，还记得第一笔落在哪里吗？</p></div>
+ <div class="afterword"><p id="remember"></p><p>合上屏幕，拿起笔，把它写给一个人。</p></div>
+ <div class="ScreenActions"><button class="Btn" id="toEcho">上一页 · 回声</button><button class="Btn" id="again">再写一次</button><button class="Btn" id="Finish">回到封面</button></div>
+ </div>
+</div>
+</div>
+<canvas id="rain" hidden aria-hidden="true"></canvas>
+<button class="LedgerBtn" id="LedgerBtn"><svg width="19" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6v8m4-12v16m4-14v12m4-10v8m4-6v4"/></svg>回声账本 <span class="LedgerCount" id="LedgerCount">0</span></button>
+
+<div class="Modal" id="LedgerModal" role="dialog" aria-modal="true" aria-label="回声账本">
+  <div class="ModalBox">
+    <div class="ModalHead"><span>回声账本</span><button aria-label="关闭" class="ModalClose" id="CloseLedger">×</button></div>
+    <div class="LogList" id="Logs"><div class="Note">每一次选择，都会留下不同的回声。</div></div>
+  </div>
+</div>
+
+</div>
+<script src="vendor/ocean.js"></script><script src="vendor/pinyin.js"></script><script src="vendor/terms.js"></script><script src="vendor/pose.js"></script><script src="hands.js"></script><script src="motion.js"></script><script src="script.js"></script>
+<script src="ripple.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+/* 输入之间 · 版面 */
+#Page{
+ --paper:#eff5fc;--ice:#b6daf5;--quiet:#a1b4c9;--rule:rgba(186,219,245,.21);
+ --measure:1480px;--edge:clamp(55px,6.45vw,140px);--r:clamp(74px,5.65vw,100px);
+ --foot:clamp(62px,7.8vh,86px);--gut:8%;--col:46%;
+ --sans:"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ font-family:var(--sans);color:var(--paper);font-kerning:normal
+}
+.imprint{width:31px;height:31px;flex-shrink:0;display:block}
+#Page .signature{position:absolute;top:4.6vh;left:4vw;display:flex;align-items:center;gap:14px;letter-spacing:.19em;font:500 16px var(--sans);letter-spacing:.19em}
+#Page .signature small{font:11px var(--mono);letter-spacing:.18em;color:#abc3dc;border-left:1px solid #badbfa55;padding-left:16px}
+#Page .HeroContent{--ts:min(9.35vw,15vh,178px);padding:4vh 0 0;background:radial-gradient(ellipse at 50% 47%,#030815ed 4%,#030915a8 28%,transparent 62%)}
+#Page :is(.HeroTitle,.HeroEn){width:calc(var(--ts) * 4.92)}
+#Page .HeroTitle{font:500 var(--ts)/1.16 var(--sans);color:#f4f8ff;text-shadow:0 3px 32px #040913}
+#Page .HeroTitle em{color:#acd4fa}
+#Page .HeroEn{order:-1;font:400 clamp(15px,1.24vw,23px)/1.4 var(--mono);letter-spacing:.14em;color:#acd4f3;margin:0 0 2vh}
+#Page .HeroSub{font-size:clamp(17px,1.24vw,23px);font-weight:400;line-height:2;letter-spacing:.105em;color:#cfdded;margin:5vh 0 5.6vh}
+#Page #StartBtn{position:relative;padding:12px 26px 15px 31px;border:0;font-size:17px;letter-spacing:.32em}
+#StartBtn:before,#StartBtn:after{content:'';position:absolute;left:0;bottom:0;right:0;height:1px;background:#bdddf556}
+#StartBtn:after{background:#d9eeff;transform:scaleX(.3);transition:transform .42s}
+#StartBtn:is(:hover,:focus-visible):after{transform:scaleX(1)}
+#Page[data-view="1"] #LedgerBtn{top:4.6vh;height:31px;bottom:auto;right:4vw}
+#Page #LedgerBtn{font-size:14px;font-weight:400;letter-spacing:.14em;gap:10px}
+#Page .LedgerCount{font:14px var(--mono);color:var(--ice);font-variant-numeric:tabular-nums}
+#Page:not([data-view="1"]) #LedgerBtn{bottom:auto;top:2.5vh;right:2.75vw;border:0;line-height:1.6;color:#adbed1;gap:10px}
+#Page:not([data-view="1"]) #LedgerBtn svg{display:block;opacity:.8;width:16px}
+#Page .Stage aside{border-color:var(--rule);background:#040a1170;padding:3vh 0}
+#Page aside b{font-size:15px;font-weight:500;display:flex;align-items:center;gap:15px;letter-spacing:.32em}
+#Page aside .imprint{width:25px;height:25px}
+#Page aside i{font:11px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+#Page aside div{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;max-height:610px;min-height:0}
+#Page aside button{padding:0;gap:3px;line-height:1.3;letter-spacing:.18em;font-size:13px;color:#8d9fb4}
+#Page aside small{font:11px var(--mono);letter-spacing:.1em;color:#849bb3;margin:0}
+#Page aside button:is([aria-current],:hover),#Page aside [aria-current] small{color:#d8edff}
+#Page aside [aria-current]:before{height:1px;width:17%;left:0;background:#bbe0ff}
+#Page .Stage>.ScreenActions{border-top:1px solid var(--rule);padding:0 max(var(--edge),calc((100vw - var(--r) - var(--measure)) / 2));background:#050b1394}
+#Page .Stage>.ScreenActions button{font:400 15px var(--sans);letter-spacing:.16em;padding:0;transition:color .2s;transform:none}
+#Page .Stage>.ScreenActions button:first-child{color:#a6b9cb}
+#Page .Stage>.ScreenActions button:last-child{color:#e3f3ff}
+#Page .Stage>.ScreenActions button:not(:first-child):not(:last-child){position:absolute;left:50%;translate:-50% 0;font-size:14px;color:#9fb6ce}
+#Page .Stage>.ScreenActions button:enabled:hover{color:#8ad2ff}
+#Page .Stage>.ScreenActions button:disabled{opacity:.55}
+#Page .Screen.Active:not(#s1) .ScreenBox{max-width:var(--measure);padding:clamp(68px,8vh,114px) 0 clamp(38px,6.3vh,94px)}
+#Page .chapter{display:flex;align-items:center;gap:16px;grid-column:1/-1;line-height:1.4;margin-bottom:clamp(24px,3.65vh,50px)}
+#Page .chapter small{display:inline-flex;align-items:center;gap:15px;font:14px var(--mono);letter-spacing:.09em;color:var(--ice)}
+#Page .chapter small:after{content:'';display:block;width:38px;height:1px;background:#93b8da99}
+#Page .chapter b{font:500 15px var(--sans);letter-spacing:.22em;color:#e0edfb}
+#Page .chapter i{color:#91a7bf;font:14px var(--mono);letter-spacing:.075em}
+#Page .Screen:not(#s1) .SecTitle{font:400 clamp(32px,min(4.02vw,6.55vh),76px)/1.28 var(--sans);letter-spacing:.018em;text-wrap:balance}
+#Page .Screen .SecTitle span{white-space:nowrap}
+#Page .SecTitle span+br+span{color:#c1dbf1}
+#Page .Screen .SecDesc,#Page .SceneText,#Page .Screen .SecNote{font-size:clamp(16px,1.12vw,20px);line-height:1.98;letter-spacing:.048em;text-wrap:pretty;color:#c1d0e0}
+#Page .Screen .SecDesc{margin-top:clamp(20px,3.4vh,46px)}
+#Page .SplitText .SecDesc,#Page .SplitText .SecNote{max-width:23em;text-wrap:balance}
+#Page .Screen .SecNote,#Page .SceneQuote{border-left:1px solid #a0c9ee77;padding-left:1.2em;color:var(--ice);margin-top:3.4vh}
+#Page .SceneQuote{font-size:1em;line-height:1.85}
+#Page .Split,#Page #s2 .ScreenBox,#Page #s5 .SecHead,#Page .WriteCard{grid-template-columns:var(--col) minmax(0,1fr);column-gap:var(--gut)}
+#Page #s2 .SecTitle{font-size:clamp(30px,min(3.64vw,5.65vh),68px)}
+#Page #s2 :is(.SecDesc,.SceneText){font-size:clamp(16px,1.08vw,19px);line-height:1.87;max-width:31em}
+#Page #s2 .SceneText{margin-top:1.12em}
+#Page #s2 .StatNum{font:300 min(4.12vw,7.1vh,76px)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.055em;color:#d2e5f8}
+#Page #s2 .StatNum small{font-size:.49em;letter-spacing:-.02em;vertical-align:top;display:inline-block;margin:.15em 0 0 .13em;color:#a9cde8}
+#Page #s2 .Stat:first-child .StatNum{font-size:min(9.3vw,14vh,166px);margin-bottom:1.5vh;color:var(--ice)}
+#Page #s2 .Stat{border-color:var(--rule);padding:clamp(12px,2.1vh,32px) 0}
+#Page #s2 .Stat:first-child{padding-top:0}
+#Page .StatSrc,#Page .StatSource{font-size:14px;line-height:1.65;letter-spacing:.035em;color:#94acc4}
+#Page .StatLabel{font-size:clamp(16px,1.14vw,20px);line-height:1.7;letter-spacing:.045em}
+#Page .CardTop,#Page .CardLabel,#Page .TextBtn,#Page .singleClear{font-size:15px;letter-spacing:.115em;color:#b5cadf}
+#Page .QuizPhrase{font-weight:400;letter-spacing:.035em;font-size:clamp(28px,3.15vw,60px);padding:5.8vh 0}
+#Page .ChoiceRow{gap:0;border-block:1px solid var(--rule)}
+#Page .Choice{font-size:clamp(30px,3.35vw,64px);font-weight:400;padding:1.3vh 0;border:none;position:relative}
+#Page .Choice+.Choice{border-left:1px solid var(--rule)}
+#Page .Choice:is(:hover,.Selected){color:#b7deff;background:linear-gradient(0deg,#88beff19,transparent)}
+#Page .Choice.Selected{box-shadow:inset 0 -2px #bfe5ff}
+#Page .Feedback,#Page .EchoLine{color:#aac1d8;letter-spacing:.035em}
+#Page .Input{letter-spacing:.03em;padding:1.7vh 0;border-color:#88accc88;transition:border-color .35s}
+#Page .Input:focus{border-color:#bce2ff}
+#Page .Input::placeholder{font-size:clamp(18px,1.65vw,30px);color:#91a9bf}
+#Page #pronounce,#Page .Pinyin{font-family:var(--mono);letter-spacing:.065em}
+#Page .picks{margin:3vh 0 1.6vh}
+#Page .picks button{font-size:14px;color:#a9c3da}
+#Page #s5 .SecHead .SecDesc{margin:0 0 .42em;max-width:23em}
+#Page .Pinyin{font-size:clamp(24px,2.75vw,46px)}
+#Page #Check{border-radius:0;padding:10px 19px;letter-spacing:.075em;background:#b9dafa}
+#Page #s6 .ScreenBox>:not(.ScreenActions){width:100%}
+#Page #s6 .WordSea{border-color:var(--rule);height:36vh}
+#Page #s6 .Word{font-weight:400;letter-spacing:.155em}
+#Page #s6 .Word.Gone{letter-spacing:.04em}
+#Page #s6 .WordActions{gap:1.6vh 34px}
+#Page #s6 .WordTip{font-size:16px;color:#a4bbd0}
+#Page #s7 .SummaryCard{border-color:var(--rule);padding:0;border-top:0}
+#Page #s7 .SummaryList{padding:0;max-height:44vh;scrollbar-width:thin;scrollbar-color:#7898ae44 transparent}
+#Page #s7 .SummaryItem{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:20px;padding:clamp(18px,2.8vh,34px) 0;line-height:1.8;font-size:16px;border-color:var(--rule)}
+#Page #s7 .SummaryItem:last-child{border:none}
+#Page #s7 .logChapter{color:var(--ice);font-size:14px;letter-spacing:.14em}
+#Page #s7 .SummaryTime{grid-column:3;grid-row:1;margin:0;font:13px var(--mono);color:#93abc1}
+#Page #s7 .Closing{font-weight:400;letter-spacing:.1em;line-height:1.9;color:#b6d4ee}
+#Page #s8 .SecTitle{font-size:min(5.65vw,9vh,108px);font-weight:350;letter-spacing:.035em;line-height:1.3}
+#Page #s8 .afterword{margin-top:9vh;line-height:1.95;font-size:clamp(18px,1.45vw,26px)}
+#Page #s8 #remember{color:#a7bfd5;font-size:.9em}
+@media(min-width:941px){
+ #Page #s7 .ScreenBox{display:grid;grid-template-columns:var(--col) minmax(0,1fr);column-gap:var(--gut);align-content:center}
+ #Page #s7 .SecHead{margin:0;align-self:end}
+ #Page #s7 .SummaryCard{grid-area:1/2/3/3;align-self:center}
+ #Page #s7 .Closing{align-self:start;margin-top:4vh;font-size:17px}
+ #Page #s7 .SecDesc{max-width:21em}
+}
+@media(min-width:941px) and (max-height:780px){
+ #Page .Screen.Active:not(#s1) .ScreenBox{padding:55px 0 30px}
+ #Page #s2 .chapter{margin-bottom:18px}
+ #Page #s2 :is(.SceneQuote,.SecDesc,.SceneText,.SceneText p+p){margin-top:12px;line-height:1.7}
+ #Page #s2 .Stat{padding:1.5vh 0}
+ #Page #s5 .SecHead{margin-bottom:2vh}
+}
+@media(max-width:940px){
+ #Page{--edge:5.5vw}
+ #Page .Screen.Active:not(#s1) .ScreenBox{max-width:600px}
+ #Page .Screen:not(#s1) .SecTitle,#Page #s2 .SecTitle,#Page #s8 .SecTitle{font-size:min(8.55vw,54px)}
+ #Page #s2 .StatNum{font-size:8vw}
+ #Page #s2 .Stat:first-child .StatNum{font-size:18vw}
+ #Page #s5 .SecHead .SecDesc{margin-top:16px}
+ #Page #s7 .SummaryList{max-height:35vh}
+ #Page #s7 .SummaryCard .CardTop{margin-top:1vh}
+ #Page #s7 .SummaryItem{gap:12px;padding:15px 0}
+ #Page #s7 .Closing{font-size:16px;margin-top:3vh}
+ #Page .SplitText br:not(.SecTitle br){display:none}
+ #Page #s6 .WordSea{min-height:270px}
+}
+@media(max-width:800px),(max-height:610px){
+ #Page{--r:0px;--edge:5.5vw;--foot:56px}
+ #Page .Screen.Active:not(#s1){padding-top:0;top:50px!important}
+ #Page .Screen.Active:not(#s1) .ScreenBox{padding:3vh 0 4.5vh}
+ #Page .Stage>.ScreenActions button{font-size:clamp(12px,3.6vw,15px);letter-spacing:.02em}
+ #Page .Stage>.ScreenActions button:not(:first-child):not(:last-child){font-size:13px}
+ #Page:not([data-view="1"]) #LedgerBtn{top:10px;right:var(--edge);background:none}
+ #Page .chapter{margin-bottom:20px;gap:11px}
+ #Page .chapter small:after{width:23px}
+ #Page .chapter i{font-size:13px}
+ #Page .HeroContent{--ts:min(17.8vw,13.5vh)}
+ #Page .HeroSub{font-size:16px;letter-spacing:.035em}
+ #Page .HeroEn{font-size:14px}
+ #Page .signature{gap:9px;font-size:14px;top:22px;left:5vw}
+ #Page .signature small{display:none}
+ #Page .imprint{width:25px;height:25px}
+ #Page[data-view="1"] #LedgerBtn{top:22px}
+ #Page #s8 .afterword{margin-top:7vh;font-size:17px;letter-spacing:.015em}
+ #Page #s8 .SecDesc br{display:none}
+ #Page #s6 .WordActions{gap:12px 22px}
+}
+@media(max-height:510px){
+ #Page .HeroContent{--ts:min(14vw,14vh);padding-top:8vh}
+ #Page .HeroSub{margin:2vh 0;font-size:15px;line-height:1.55}
+ #Page .signature,#Page[data-view="1"] #LedgerBtn{top:10px}
+ #Page #StartBtn{font-size:15px;padding:6px 15px}
+}
+@media(min-width:941px){
+ #Page #s2.Screen.Active .SecTitle{font-size:clamp(30px,min(3.64vw,5.65vh),68px)}
+ #Page #s8.Screen.Active .SecTitle{font-size:min(5.65vw,9vh,108px);font-weight:350;letter-spacing:.035em;line-height:1.3}
+ #Page #s7 .SecDesc{max-width:21em;text-wrap:balance}
+}
+#Page #s2 .SceneText p{text-wrap:pretty}
+@media(max-width:940px){#Page .SplitText .SecDesc br,#Page .SplitText .SecNote br{display:none}}
